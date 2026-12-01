@@ -7,6 +7,11 @@
 
 _Last updated: 2026-07-10_
 
+> **⏸ PROJECT PAUSED (2026-12-01)** — the author has parked this project; it is
+> not currently relevant. The state below is still accurate as of 2026-07-10.
+> Don't start new work here unless the author explicitly asks; if they do,
+> remove this note in the first commit.
+
 ## Current status
 
 **5x5 inventory + radial skill trees (2 slices, tiered workflow, landed as a PR): DONE.**

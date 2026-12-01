@@ -4,6 +4,9 @@ Idle/incremental browser RPG. Vanilla ES modules + Vite; Bootstrap 3 + jQuery 1.
 as classic scripts. **Hard rule: refactors must not change gameplay, logic, or
 rendered output.**
 
+Read before working: `HANDOFF.md` (state + roadmap), `ARCHITECTURE.md` (code map),
+`docs/CLAUDE-NOTES.md` (gotchas + design decisions from earlier sessions).
+
 ## Documentation — keep it in sync
 
 **`ARCHITECTURE.md` is the map of the codebase.** Whenever a change alters what that
