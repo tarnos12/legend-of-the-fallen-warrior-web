@@ -19,6 +19,11 @@ Small internal edits (fixing a function body, converting syntax) don't need a do
 update. When in doubt: if a new reader using ARCHITECTURE.md to find something would
 be misled, update it.
 
+**`HANDOFF.md` is the current state + roadmap.** Before every commit, refresh its
+"Current status", "In flight / next steps", "Decisions waiting on the user" and
+_Last updated_ date, and stage it with the change. Keep it current, not cumulative —
+prune finished items into the short "Recently shipped" list.
+
 ## Layout (details in ARCHITECTURE.md)
 
 `src/main.js` (entry + initGame) · `src/ui/` (rendering) · `src/core/` (player
@@ -34,8 +39,13 @@ state, shared `state`, save) · `src/data/` (game definitions) · `src/systems/`
 - Render functions: template literals + `.map().join('')`; output must stay
   byte-identical when refactoring (golden-master jsdom diff technique — see the
   template-rollout commits).
-- Save-wipe guard: `player.properties.gameVersion` must equal `currentGameVersion`
-  (test-covered). Bump both together.
+- **Save-wipe guard — never bump `gameVersion` casually.** `versionCheck()` (save.js)
+  DELETES the player's save whenever `player.properties.gameVersion !==
+  currentGameVersion` (test-covered). For new `player.properties` keys, rely on
+  `load()`'s missing-key backfill from `defaultValues` (no bump needed); for changed
+  save shapes, write a migration. Only bump (both values together) when the author
+  explicitly accepts wiping saves. Never rename existing save keys/globals.
+- Restyle only in `public/css/theme.css`, never in render code.
 - Node is at `C:\Program Files\nodejs\`; in Bash, prefix with
   `export PATH="/c/Program Files/nodejs:$PATH"`.
 
